@@ -1,0 +1,23 @@
+name: prefect-worker
+prefect-version: 3.6.23
+
+build: null
+push: null
+
+pull:
+  - prefect.deployments.steps.git_clone:
+      repository: https://github.com/nsjaime-lgtm/prefect.git
+
+deployments:
+  - name: etl-contracts
+    version: null
+    tags: []
+    concurrency_limit: null
+    description: null
+    entrypoint: etl_contracts_full_load_prefect.py:etl_contracts_full_load
+    parameters: {}
+    work_pool:
+      name: github-pool
+      work_queue_name: null
+      job_variables: {}
+    schedules: []
